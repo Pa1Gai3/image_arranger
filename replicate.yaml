@@ -1,0 +1,29 @@
+model:
+  title: image-collator
+  description: Collates multiple images into a grid or row.
+predict:
+  command: python -c "import predict as m; import json,sys; data=json.load(sys.stdin); print(json.dumps(m.predict(**data)))"
+  input:
+    - name: images
+      type: list
+      description: list of image URLs or data URIs
+    - name: cols
+      type: integer
+      default: 6
+    - name: spacing
+      type: integer
+      default: 10
+    - name: bg_color
+      type: string
+      default: "#000000"
+    - name: keep_aspect
+      type: boolean
+      default: true
+    - name: labels
+      type: list
+      items:
+        type: string
+  output:
+    - name: image
+      type: string
+      description: data URI of PNG
